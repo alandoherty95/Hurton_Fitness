@@ -4,10 +4,102 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Outdoor Bootcamps in Limerick | Hurton Fitness</title>
-  <meta name="description" content="Join Iain Hurton for outdoor fitness bootcamps in Limerick. Beginners welcome. Message Iain on Instagram with the word Bootcamp for times and locations.">
+  <meta name="description" content="Join Iain Hurton for Full Body Workout on Mondays and Wednesdays and Boxercise on Fridays in Limerick. All sessions run from 7.30 pm to 8.15 pm.">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Keep the weekly timetable and its layout together for easy updates. */
+    .timetable {
+      width: min(100%, 28rem);
+      margin-top: 1.4rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--gold);
+      line-height: 1.4;
+      scroll-margin-top: 1.5rem;
+    }
+    .timetable h2 {
+      margin: 0 0 .45rem;
+      font: 700 1rem/1.35 Manrope, Arial, sans-serif;
+      color: var(--gold);
+      text-transform: none;
+    }
+    .timetable h2 span { display: inline-block; white-space: nowrap; }
+    .timetable h2 span::before { content: "·"; padding: 0 .55em 0 .3em; }
+    .timetable dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .3rem 1.5rem;
+      margin: 0;
+      font-size: .96rem;
+    }
+    .timetable dt { font-weight: 700; }
+    .timetable dd { margin: 0; }
+    .hero .cta { margin-top: 1.5rem; }
+    @media (min-width: 761px) {
+      .hero { padding-block: clamp(42px, 4vw, 80px); }
+      .hero h1 { font-size: clamp(4.5rem, 8.5vw, 8.5rem); }
+      .hero::after {
+        background: linear-gradient(90deg, #090909 27%, rgba(9,9,9,.84) max(39%, 430px), transparent 80%),
+                    linear-gradient(0deg,#090909aa,transparent 39%,transparent 70%,#09090966);
+      }
+    }
+    @media (max-width: 460px) {
+      .timetable { padding-left: .75rem; }
+      .timetable dl { font-size: .88rem; gap: .32rem .8rem; }
+      .timetable h2 { font-size: .92rem; }
+    }
+    @media (max-width: 360px) {
+      .timetable h2 span { display: block; }
+      .timetable h2 span::before { content: none; }
+      .timetable dl { grid-template-columns: 1fr; gap: .05rem; }
+      .timetable dd + dt { margin-top: .35rem; }
+    }
+    /* Reviews remain readable in sequence if JavaScript is unavailable. */
+    #iain { align-items: center; }
+    .reviews { min-width: 0; border-left: 3px solid var(--gold); padding-left: 7%; }
+    .reviews h2 {
+      margin: 0 0 1.15rem;
+      font: 700 .78rem/1.5 Manrope,Arial,sans-serif;
+      letter-spacing: .18em;
+      color: var(--gold);
+    }
+    .reviews figure { border: 0; padding: 0; margin: 0; }
+    .reviews figure + figure { margin-top: 2rem; }
+    .reviews blockquote { font-size: clamp(1.65rem,2.4vw,2.5rem); line-height: 1.15; }
+    .reviews figcaption { margin-top: .9rem; font-size: .96rem; }
+    .reviews figcaption strong { color: white; }
+    .reviews.is-ready .quotes { display: grid; touch-action: pan-y pinch-zoom; }
+    .reviews.is-ready figure { grid-area: 1 / 1; margin: 0; align-self: start; }
+    .reviews figure[aria-hidden="true"] { visibility: hidden; }
+    .review-controls:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1.25rem;
+    }
+    .review-controls button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #776546;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .review-controls button:hover { color: var(--black); background: var(--gold); }
+    .review-controls button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    .review-controls span { color: var(--gold); font-size: .9rem; font-weight: 700; }
+    @media (max-width: 760px) {
+      .reviews { margin-top: 2.25rem; padding-left: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reviews.is-ready figure[aria-hidden="false"] { animation: reveal-review .24s ease-out; }
+      @keyframes reveal-review { from { opacity: 0; transform: translateX(6px); } }
+    }
+  </style>
 </head>
 <body id="home">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -22,6 +114,7 @@
       <span>Hurton <b>Fitness</b></span>
     </a>
     <nav aria-label="Main">
+      <a href="#timetable">Timetable</a>
       <a href="#bootcamp">Bootcamp</a>
       <a href="#iain">Meet Iain</a>
       <a class="social" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg><span>@hurtonsfitness</span></a>
@@ -33,9 +126,18 @@
       <div class="wrap">
         <p class="label">Limerick, Ireland</p>
         <h1>Outdoor<br><b>Bootcamps</b></h1>
-        <p class="intro">Train outdoors with Iain Hurton and a friendly group in Limerick. New to exercise or getting back into it? Come along and work at your own pace.</p>
+        <p class="intro">Train outdoors with Iain Hurton in Limerick. Beginners are welcome and you can work at your own pace.</p>
+        <section class="timetable" id="timetable" aria-labelledby="weekly">
+          <h2 id="weekly">Weekly timetable <span><time datetime="19:30">7.30 pm</time> – <time datetime="20:15">8.15 pm</time></span></h2>
+          <dl>
+            <dt>Monday &amp; Wednesday</dt>
+            <dd>Full Body Workout</dd>
+            <dt>Friday</dt>
+            <dd>Boxercise</dd>
+          </dl>
+        </section>
         <a class="cta" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg>Message Iain on Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <p class="hint">Send <strong>“Bootcamp”</strong> for times, location and availability.</p>
+        <p class="hint">Send <strong>“Bootcamp”</strong> for the location and availability.</p>
       </div>
     </section>
     <section class="light" id="bootcamp">
@@ -58,10 +160,36 @@
         <h2>Meet Iain Hurton</h2>
         <p>Iain has loved exercise since he was 16. From lifting weights to hiking and swimming, he brings that enthusiasm to every bootcamp. His aim is to help you feel stronger and more confident.</p>
       </div>
-      <figure>
-        <blockquote>“Iain's classes are an excellent fit for me as they are varied and fun.”</blockquote>
-        <figcaption>Brendan · Outdoor bootcamps</figcaption>
-      </figure>
+      <section class="reviews" id="reviews" aria-labelledby="review-heading">
+        <h2 id="review-heading">Client reviews</h2>
+        <div class="quotes" id="client-quotes" aria-live="polite" aria-atomic="true">
+          <figure>
+            <blockquote>“Iain's classes are an excellent fit for me as they are varied and fun.”</blockquote>
+            <figcaption><strong>Brendan</strong> – Outdoor Bootcamps</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“I couldn't recommend Iain enough. I did personal training and classes with him.”</blockquote>
+            <figcaption><strong>Breda</strong> – Personal Training</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“He cheered everyone up, always had a smile, and his energy and dance moves were a joy to watch.”</blockquote>
+            <figcaption><strong>Mary</strong> – Aqua Aerobics</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Thanks to Iain I am now confident in the water and absolutely love swimming.”</blockquote>
+            <figcaption><strong>Anne</strong> – Swimming Lessons</figcaption>
+          </figure>
+        </div>
+        <div class="review-controls" hidden>
+          <button type="button" aria-label="Previous review" aria-controls="client-quotes">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <span></span>
+          <button type="button" aria-label="Next review" aria-controls="client-quotes">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
     </section>
     <section class="join">
       <div class="wrap">
@@ -72,5 +200,53 @@
     </section>
   </main>
   <footer class="wrap"><span>© Hurton Fitness</span><a href="#home">Back to top ↑</a></footer>
+  <script>
+    (() => {
+      const carousel = document.getElementById('reviews');
+      const quotes = carousel.querySelector('.quotes');
+      const slides = quotes.querySelectorAll('figure');
+      if (slides.length < 2) return;
+
+      const controls = carousel.querySelector('.review-controls');
+      const [previous, next] = controls.querySelectorAll('button');
+      const counter = controls.querySelector('span');
+      let active = 0;
+      function show(index) {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== active)));
+        counter.textContent = (active + 1) + ' / ' + slides.length;
+      }
+
+      previous.addEventListener('click', () => show(active - 1));
+      next.addEventListener('click', () => show(active + 1));
+      controls.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(active + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+
+      let start;
+      quotes.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      quotes.addEventListener('touchcancel', () => { start = null; });
+      quotes.addEventListener('touchend', event => {
+        if (!start) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - start.clientX;
+        const dy = end.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          show(active + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      carousel.setAttribute('aria-roledescription', 'carousel');
+      carousel.classList.add('is-ready');
+      show(0);
+      controls.hidden = false;
+    })();
+  </script>
 </body>
 </html>
+
