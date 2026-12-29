@@ -4,37 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Outdoor Bootcamps in Limerick | Hurton Fitness</title>
-  <meta name="description" content="Join Iain Hurton for Full Body Workout on Mondays and Wednesdays and Boxercise on Fridays in Limerick. All sessions run from 7.30 pm to 8.15 pm.">
+  <meta name="description" content="Outdoor bootcamps with Iain Hurton at Castletroy Neighbourhood Park, Limerick. Full Body Workout on Mondays and Wednesdays, Boxercise on Fridays, 7.30–8.15 pm.">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Keep the weekly timetable and its layout together for easy updates. */
+    /* The three sessions share one row on wide screens. */
     .timetable {
-      width: min(100%, 28rem);
-      margin-top: 1.4rem;
-      padding-left: 1rem;
-      border-left: 3px solid var(--gold);
-      line-height: 1.4;
-      scroll-margin-top: 1.5rem;
+      background: var(--gold);
+      color: var(--black);
+      padding-block: clamp(1.65rem, 2.6vw, 2.6rem);
+    }
+    .timetable .wrap {
+      display: grid;
+      grid-template-columns: 1fr 3.35fr;
+      align-items: center;
     }
     .timetable h2 {
-      margin: 0 0 .45rem;
-      font: 700 1rem/1.35 Manrope, Arial, sans-serif;
-      color: var(--gold);
-      text-transform: none;
-    }
-    .timetable h2 span { display: inline-block; white-space: nowrap; }
-    .timetable h2 span::before { content: "·"; padding: 0 .55em 0 .3em; }
-    .timetable dl {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: .3rem 1.5rem;
       margin: 0;
-      font-size: .96rem;
+      line-height: .96;
+      font-size: clamp(2.35rem, 3.85vw, 3.5rem);
     }
-    .timetable dt { font-weight: 700; }
-    .timetable dd { margin: 0; }
+    .timetable h2 span { display: block; }
+    .timetable ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .timetable li {
+      padding-left: clamp(1.4rem, 3.4vw, 3.5rem);
+      border-left: 1px solid rgb(0 0 0 / 32%);
+    }
+    .timetable h3 {
+      font: 700 clamp(1.8rem, 2.45vw, 2.35rem)/1.08 Barlow, Impact, sans-serif;
+      text-transform: uppercase;
+      margin: 0 0 .25rem;
+    }
+    .timetable .class-name { font-size: clamp(1rem, 1.28vw, 1.2rem); font-weight: 700; }
+    .hours {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      margin-top: .55rem;
+      font-size: clamp(.95rem, 1.14vw, 1.08rem);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .hours svg:not([width]) { width: 1.15em; height: 1.15em; }
+    @media (max-width: 62rem) {
+      .timetable .wrap { display: block; }
+      .timetable h2 { margin-bottom: 1.4rem; }
+      .timetable h2 span { display: inline; }
+      .timetable li:first-child { border: 0; padding-left: 0; }
+    }
+    @media (max-width: 47.5rem) {
+      nav { gap: .45rem; }
+      .timetable h2 { font-size: clamp(1.9rem,8.8vw,2.5rem); margin-bottom: 1.1rem; }
+      .timetable ul { display: block; }
+      .timetable li, .timetable li:first-child {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        border-left: 0;
+        border-top: 1px solid rgb(0 0 0 / 32%);
+        padding: 1rem 0;
+        gap: .12rem .5rem;
+      }
+      .timetable li:last-child { padding-bottom: 0; }
+      .timetable h3 { margin: 0; font-size: 1.6rem; }
+      .timetable .class-name { font-size: .94rem; }
+      .hours { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: .92rem; gap: .35rem; }
+      .hero { padding-bottom: 1.85rem; }
+    }
+    @media (min-width: 761px) and (max-width: 900px) {
+      .social span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+      .social { padding: .65rem; }
+    }
+    @media (max-width: 26.5rem) {
+      .brand { gap: .45rem; font-size: 1.28rem; }
+      .brand img { width: 52px; height: 52px; }
+    }
+    @media (max-width: 23rem) {
+      .hours svg { display: none; }
+      .hours { font-size: .84rem; }
+      .timetable .class-name { font-size: .85rem; }
+      .brand { gap: .25rem; font-size: 1.18rem; }
+      nav { gap: 0; }
+    }
+    @media (max-width: 19.9rem) {
+      .hours { grid-area: auto; margin-top: .3rem; }
+      .timetable li, .timetable li:first-child { grid-template-columns: 1fr; }
+    }
     .hero .cta { margin-top: 1.5rem; }
     @media (min-width: 761px) {
       .hero { padding-block: clamp(42px, 4vw, 80px); }
@@ -44,16 +106,48 @@
                     linear-gradient(0deg,#090909aa,transparent 39%,transparent 70%,#09090966);
       }
     }
-    @media (max-width: 460px) {
-      .timetable { padding-left: .75rem; }
-      .timetable dl { font-size: .88rem; gap: .32rem .8rem; }
-      .timetable h2 { font-size: .92rem; }
+    .timetable { padding-bottom: clamp(1.25rem, 2vw, 2rem); }
+    .location {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: .9rem;
+      margin-top: clamp(1.4rem, 2.4vw, 2rem);
+      padding-top: clamp(1.2rem, 2vw, 1.7rem);
+      border-top: 1px solid rgb(0 0 0 / 32%);
+      line-height: 1.5;
     }
-    @media (max-width: 360px) {
-      .timetable h2 span { display: block; }
-      .timetable h2 span::before { content: none; }
-      .timetable dl { grid-template-columns: 1fr; gap: .05rem; }
-      .timetable dd + dt { margin-top: .35rem; }
+    .location > svg:not([width]) { width: 2rem; height: 2rem; }
+    .location strong { font-size: 1.12rem; }
+    .directions, .review-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      font-weight: 700;
+      min-height: 44px;
+    }
+    .directions {
+      padding: .6rem 1rem;
+      border: 1.5px solid var(--black);
+      border-radius: 4px;
+    }
+    .directions:hover { color: white; background: var(--black); text-decoration: none; }
+    .directions:focus-visible { outline-color: var(--black); }
+    .hero .hint { max-width: min(27rem, 43vw); }
+    .review-link { color: var(--gold); }
+    .review-link svg:not([width]), .directions svg:not([width]) { width: 1.25rem; height: 1.25rem; }
+    footer.wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; }
+    footer a:last-child { justify-self: end; }
+    @media (max-width: 760px) {
+      .hero .hint { max-width: 24rem; }
+      .location { grid-template-columns: auto 1fr; align-items: start; gap: .8rem .55rem; font-size: .94rem; }
+      .location strong { font-size: 1.02rem; }
+      .location > svg:not([width]) { width: 1.4rem; height: 1.4rem; }
+      .directions { grid-column: 1 / -1; }
+      footer.wrap { grid-template-columns: 1fr auto; padding-block: 1.1rem 1.5rem; }
+      .review-link { grid-area: 1 / 1 / 2 / -1; padding-bottom: .7rem; border-bottom: 1px solid #393939; }
     }
     /* Reviews remain readable in sequence if JavaScript is unavailable. */
     #iain { align-items: center; }
@@ -96,13 +190,34 @@
       .reviews { margin-top: 2.25rem; padding-left: 1.15rem; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .reviews.is-ready figure[aria-hidden="false"] { animation: reveal-review .24s ease-out; }
-      @keyframes reveal-review { from { opacity: 0; transform: translateX(6px); } }
+      .reviews.is-ready figure[aria-hidden="false"] { animation: reveal-review .34s ease-out; }
+      @keyframes reveal-review { from { opacity: 0; } }
+    }
+    .review-controls .rotation {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .4rem;
+      width: auto;
+      min-width: 6rem;
+      padding-inline: .5rem;
+      border-radius: 24px;
+      font: 700 .88rem Manrope,Arial,sans-serif;
+    }
+    .rotation svg:not([width]) { width: 1rem; height: 1rem; }
+    @media (max-width: 370px) {
+      .review-controls:not([hidden]) { gap: .45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .review-controls .rotation { display: none; }
     }
   </style>
 </head>
 <body id="home">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.75 2.25"/>
+    </symbol>
     <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>
       <circle cx="17.5" cy="6.7" r="1.2" fill="currentColor" stroke="none"/>
@@ -114,7 +229,6 @@
       <span>Hurton <b>Fitness</b></span>
     </a>
     <nav aria-label="Main">
-      <a href="#timetable">Timetable</a>
       <a href="#bootcamp">Bootcamp</a>
       <a href="#iain">Meet Iain</a>
       <a class="social" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg><span>@hurtonsfitness</span></a>
@@ -126,18 +240,43 @@
       <div class="wrap">
         <p class="label">Limerick, Ireland</p>
         <h1>Outdoor<br><b>Bootcamps</b></h1>
-        <p class="intro">Train outdoors with Iain Hurton in Limerick. Beginners are welcome and you can work at your own pace.</p>
-        <section class="timetable" id="timetable" aria-labelledby="weekly">
-          <h2 id="weekly">Weekly timetable <span><time datetime="19:30">7.30 pm</time> – <time datetime="20:15">8.15 pm</time></span></h2>
-          <dl>
-            <dt>Monday &amp; Wednesday</dt>
-            <dd>Full Body Workout</dd>
-            <dt>Friday</dt>
-            <dd>Boxercise</dd>
-          </dl>
-        </section>
+        <p class="intro">Train outdoors with Iain Hurton at Castletroy Neighbourhood Park, Limerick. New joiners are always welcome. Train at your own pace with an experienced coach.</p>
         <a class="cta" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg>Message Iain on Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <p class="hint">Send <strong>“Bootcamp”</strong> for the location and availability.</p>
+        <p class="hint">Send the word <strong>“Bootcamp”</strong> for more details on the next available classes.</p>
+      </div>
+    </section>
+    <section class="timetable" id="timetable" aria-labelledby="weekly">
+      <div class="wrap">
+        <h2 id="weekly">Weekly <span>timetable</span></h2>
+        <ul role="list">
+          <li>
+            <h3>Monday</h3>
+            <p class="class-name">Full Body Workout</p>
+            <p class="hours"><svg aria-hidden="true"><use href="#clock"/></svg><span><time datetime="19:30">7.30 pm</time> – <time datetime="20:15">8.15 pm</time></span></p>
+          </li>
+          <li>
+            <h3>Wednesday</h3>
+            <p class="class-name">Full Body Workout</p>
+            <p class="hours"><svg aria-hidden="true"><use href="#clock"/></svg><span><time datetime="19:30">7.30 pm</time> – <time datetime="20:15">8.15 pm</time></span></p>
+          </li>
+          <li>
+            <h3>Friday</h3>
+            <p class="class-name">Boxercise</p>
+            <p class="hours"><svg aria-hidden="true"><use href="#clock"/></svg><span><time datetime="19:30">7.30 pm</time> – <time datetime="20:15">8.15 pm</time></span></p>
+          </li>
+        </ul>
+        <div class="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+          </svg>
+          <div>
+            <p><strong>Castletroy Neighbourhood Park, Limerick</strong></p>
+            <p>All sessions take place under an outdoor canopy.</p>
+          </div>
+          <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Castletroy+Neighbourhood+Park%2C+Limerick%2C+Ireland" target="_blank" rel="noopener noreferrer" aria-label="Get Directions to Castletroy Neighbourhood Park on Google Maps">
+            Get Directions <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
       </div>
     </section>
     <section class="light" id="bootcamp">
@@ -158,7 +297,7 @@
       <div>
         <p class="label">Your coach</p>
         <h2>Meet Iain Hurton</h2>
-        <p>Iain has loved exercise since he was 16. From lifting weights to hiking and swimming, he brings that enthusiasm to every bootcamp. His aim is to help you feel stronger and more confident.</p>
+        <p>Iain discovered his passion for fitness as a teenager. He enjoys lifting weights, hiking and swimming. Today, he runs his own outdoor fitness bootcamps, helping people feel stronger, healthier and more confident.</p>
       </div>
       <section class="reviews" id="reviews" aria-labelledby="review-heading">
         <h2 id="review-heading">Client reviews</h2>
@@ -181,6 +320,10 @@
           </figure>
         </div>
         <div class="review-controls" hidden>
+          <button type="button" class="rotation" aria-controls="client-quotes" aria-label="Pause automatic reviews">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
+            <strong>Pause</strong>
+          </button>
           <button type="button" aria-label="Previous review" aria-controls="client-quotes">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
           </button>
@@ -194,12 +337,19 @@
     <section class="join">
       <div class="wrap">
         <h2>Want to join in?</h2>
-        <p>Open <strong>@hurtonsfitness</strong> on Instagram, tap <strong>Message</strong> and send <strong>“Bootcamp”</strong>. Iain will let you know when and where to meet.</p>
+        <p>Open <strong>@hurtonsfitness</strong> on Instagram, tap <strong>Message</strong> and send the word <strong>“Bootcamp”</strong>. Iain will respond with more details about the next available classes.</p>
         <a class="cta" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg>Message Iain on Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© Hurton Fitness</span><a href="#home">Back to top ↑</a></footer>
+  <footer class="wrap">
+    <span>© Hurton Fitness</span>
+    <a class="review-link" href="https://g.page/r/CVZDU6f_lt9kEBM/review" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+      Leave a Google review
+    </a>
+    <a href="#home">Back to top ↑</a>
+  </footer>
   <script>
     (() => {
       const carousel = document.getElementById('reviews');
@@ -208,15 +358,68 @@
       if (slides.length < 2) return;
 
       const controls = carousel.querySelector('.review-controls');
-      const [previous, next] = controls.querySelectorAll('button');
+      const [rotation, previous, next] = controls.querySelectorAll('button');
       const counter = controls.querySelector('span');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const interval = 4000;
       let active = 0;
+      let timer;
+      let paused = false;
+      let hovering = false;
+      let inView = !('IntersectionObserver' in window);
+
+      function schedule() {
+        clearTimeout(timer);
+        const running = inView && !document.hidden && !paused && !hovering && !reducedMotion.matches;
+        quotes.setAttribute('aria-live', running ? 'off' : 'polite');
+        if (running) timer = setTimeout(() => show(active + 1), interval);
+      }
+
+      function setPaused(value) {
+        paused = value;
+        const label = paused ? 'Play' : 'Pause';
+        rotation.querySelector('strong').textContent = label;
+        rotation.setAttribute('aria-label', label + ' automatic reviews');
+        rotation.querySelector('path').setAttribute('d', paused
+          ? 'M4 1.5 14 8 4 14.5Z' : 'M3 2h3v12H3zm7 0h3v12h-3z');
+        schedule();
+      }
+
       function show(index) {
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== active)));
         counter.textContent = (active + 1) + ' / ' + slides.length;
+        schedule();
       }
 
+      // Only rotate while the reviews are visible. Manual pauses survive scrolling.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.intersectionRatio >= 0.5;
+          schedule();
+        }, { threshold: 0.5 }).observe(quotes);
+      }
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      carousel.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') {
+          hovering = true;
+          schedule();
+        }
+      });
+      carousel.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') {
+          hovering = false;
+          schedule();
+        }
+      });
+      controls.addEventListener('focusin', event => {
+        if (event.target.matches(':focus-visible')) setPaused(true);
+      });
+      rotation.addEventListener('click', () => {
+        if (paused) hovering = false;
+        setPaused(!paused);
+      });
       previous.addEventListener('click', () => show(active - 1));
       next.addEventListener('click', () => show(active + 1));
       controls.addEventListener('keydown', event => {
@@ -227,10 +430,12 @@
 
       let start;
       quotes.addEventListener('touchstart', event => {
+        clearTimeout(timer);
         start = event.touches.length === 1 ? event.touches[0] : null;
       }, { passive: true });
-      quotes.addEventListener('touchcancel', () => { start = null; });
+      quotes.addEventListener('touchcancel', () => { start = null; schedule(); });
       quotes.addEventListener('touchend', event => {
+        schedule();
         if (!start) return;
         const end = event.changedTouches[0];
         const dx = end.clientX - start.clientX;
