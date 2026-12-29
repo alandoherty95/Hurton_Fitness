@@ -211,6 +211,49 @@
     @media (prefers-reduced-motion: reduce) {
       .review-controls .rotation { display: none; }
     }
+    /* One-to-one coaching */
+    .pt .split { grid-template-columns: 48% 45%; row-gap: 1.4rem; }
+    .pt h2 { font-size: clamp(2.5rem, 4.35vw, 4.3rem); }
+    .pt-intro p:last-child { max-width: 31rem; }
+    .pt-benefits { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    .pt-benefits ul { padding: 0; margin: 1rem 0 0; list-style: none; }
+    .pt-benefits li {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      border-top: 1px solid #dedbd4;
+      padding: .85rem 0;
+      line-height: 1.45;
+    }
+    .pt-benefits li::before {
+      content: "";
+      flex: 0 0 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' stroke='%23090909' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") center/76% no-repeat;
+    }
+    .pt-contact { grid-column: 1; }
+    .pt-contact p { max-width: 28rem; }
+    .pt .cta { margin-top: 1rem; color: white; background: var(--black); }
+    .pt .cta:hover { background: var(--gold); color: var(--black); }
+    .pt .cta:focus-visible { outline-color: var(--black); }
+    @media (min-width: 761px) and (max-width: 960px) {
+      header nav { gap: 1rem; font-size: .85rem; }
+      .pt .cta { padding-inline: .85rem; font-size: .92rem; }
+    }
+    @media (max-width: 760px) {
+      header.wrap { height: auto; display: grid; padding-top: .5rem; }
+      header .brand { grid-area: 1 / 1; justify-self: start; }
+      header nav { display: contents; }
+      header nav a:not(.social) { display: inline-flex; align-items: center; min-height: 44px; }
+      header nav .social { grid-area: 1 / 1; justify-self: end; }
+      header.wrap { grid-template-columns: 1fr auto 1fr; }
+      header .brand, header nav .social { grid-column: 1 / -1; }
+      header nav a[href="#personal-training"] { justify-self: end; }
+      header nav a:not(.social) { font-size: clamp(.74rem, 3.35vw, .95rem); }
+      .pt-benefits { margin: 1.5rem 0 .75rem; }
+      .pt-benefits ul { margin-top: .75rem; }
+    }
   </style>
 </head>
 <body id="home">
@@ -231,6 +274,7 @@
     <nav aria-label="Main">
       <a href="#bootcamp">Bootcamp</a>
       <a href="#iain">Meet Iain</a>
+      <a href="#personal-training">Personal Training</a>
       <a class="social" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg><span>@hurtonsfitness</span></a>
     </nav>
   </header>
@@ -334,11 +378,33 @@
         </div>
       </section>
     </section>
-    <section class="join">
+    <section class="join" id="contact">
       <div class="wrap">
         <h2>Want to join in?</h2>
         <p>Open <strong>@hurtonsfitness</strong> on Instagram, tap <strong>Message</strong> and send the word <strong>“Bootcamp”</strong>. Iain will respond with more details about the next available classes.</p>
         <a class="cta" href="https://www.instagram.com/hurtonsfitness/"><svg aria-hidden="true"><use href="#ig"/></svg>Message Iain on Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
+    <section class="light pt" id="personal-training" aria-labelledby="pt-heading">
+      <div class="wrap split">
+        <div class="pt-intro">
+          <p class="label">One-to-one coaching</p>
+          <h2 id="pt-heading">Personal Training</h2>
+          <p>Prefer to train one-to-one? Whether you’re starting out or getting back into exercise, Iain will help you build a routine that fits your goals and your week.</p>
+        </div>
+        <div class="pt-benefits">
+          <h3>What you can expect</h3>
+          <ul role="list">
+            <li>A personalised training plan built around your goals</li>
+            <li>One-to-one guidance through each exercise</li>
+            <li>Sessions adapted to your ability and pace</li>
+            <li>Encouragement to help you stay consistent</li>
+          </ul>
+        </div>
+        <div class="pt-contact">
+          <p>Send Iain <strong>“PT”</strong> on Instagram to chat about what you’d like to achieve.</p>
+          <a class="cta" href="https://www.instagram.com/hurtonsfitness/" aria-label="Message Iain on Instagram about personal training"><svg aria-hidden="true"><use href="#ig"/></svg>Message Iain on Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
@@ -361,7 +427,7 @@
       const [rotation, previous, next] = controls.querySelectorAll('button');
       const counter = controls.querySelector('span');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const interval = 4000;
+      const interval = 5000;
       let active = 0;
       let timer;
       let paused = false;
